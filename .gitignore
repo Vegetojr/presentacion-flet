@@ -10,6 +10,8 @@ env/
 # Environments / secrets
 .env
 
+docs
+
 # Tool caches
 .mypy_cache/
 .ruff_cache/
