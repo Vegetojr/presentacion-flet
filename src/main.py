@@ -10,8 +10,14 @@ from components import crear_tarjeta_candidato
 from pptx_generator import generar_fichas_multiples
 
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PLANTILLA_POR_DEFECTO = os.path.join(BASE_DIR, "docs", "Template presentacion.pptx")
+if getattr(sys, "frozen", False):
+    # Ruta cuando corre como .exe
+    BASE_DIR = sys._MEIPASS
+else:
+    # Ruta normal en desarrollo (sube desde src/ a la raíz)
+    BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+PLANTILLA_POR_DEFECTO = os.path.join(BASE_DIR, "docs", "presentacion candidatos.pptx")
 
 # Tkinter oculto para diálogos nativos y portapapeles
 root = tk.Tk()
